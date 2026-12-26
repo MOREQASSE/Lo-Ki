@@ -99,7 +99,22 @@
         panels[i].classList.toggle("is-active", on);
       }
     });
-    if (moveFocus && tabs[index]) tabs[index].focus();
+    const active = tabs[index];
+    if (active) {
+      // On narrow screens the tab strip scrolls horizontally — keep the
+      // selected tab centred when it is changed by keyboard or script.
+      const strip = active.parentElement;
+      if (strip && strip.scrollWidth > strip.clientWidth + 4) {
+        const stripRect = strip.getBoundingClientRect();
+        const tabRect = active.getBoundingClientRect();
+        const left = strip.scrollLeft + (tabRect.left - stripRect.left) - (strip.clientWidth - tabRect.width) / 2;
+        strip.scrollTo({
+          left: Math.max(0, left),
+          behavior: reduceQuery.matches ? "auto" : "smooth",
+        });
+      }
+      if (moveFocus) active.focus();
+    }
   };
 
   tabs.forEach((tab, i) => {
@@ -150,7 +165,7 @@
   const Q_EN = "Tell me about yourself and why you’re interested in this role.";
   const A_EN = "I’m Jordan Ellis, a Senior Product Engineer with seven years of experience building reliable web platforms and turning ambiguous product ideas into shipped features. Recently I’ve been focused on Ledger, a real-time collaboration platform that cut customer onboarding time by 40%. That’s why I’m excited about this Senior Product Engineer opportunity at Northstar Labs.";
   const Q_FR = "Parlez-moi de vous et de votre intérêt pour ce poste.";
-  const A_FR = "Je m’appelle Jordan Ellis, ingénieur produit senior avec sept ans d’expérience. Je conçois des plateformes web fiables et je transforme des idées produit floues en fonctionnalités livrées. Récemment, j’ai travaillé sur Ledger, une plateforme collaborative en temps réel qui a réduit de 40 % le temps d’intégration des clients. C’est pour cela que ce poste chez Northstar Labs m’intéresse.";
+  const A_FR = "Je m’appelle Jordan Ellis, ingénieur produit senior avec sept ans d’expérience. Je conçois des plateformes web fiables et je transforme des idées produit floues en fonctionnalités livrées. Récemment, j’ai travaillé sur Ledger, une plateforme collaborative en temps réel qui a réduit de 40 % le temps d’intégration des clients. C’est pourquoi ce poste chez Northstar Labs m’intéresse.";
   const Q_EN_WORDS = Q_EN.split(" ");
   const SOURCE = "Groq · openai/gpt-oss-120b";
 
