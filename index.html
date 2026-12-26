@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loki — Interview Copilot for Windows · Answers in your own voice</title>
+  <meta name="description" content="Loki is a local-first interview copilot for Windows. It listens on your PC, spots the question, and streams a grounded answer from your résumé in a floating overlay — in English and French.">
+  <meta name="theme-color" content="#070a09">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Loki">
+  <meta property="og:title" content="Loki — Every question, answered in your own voice.">
+  <meta property="og:description" content="Local-first interview copilot for Windows. On-device Whisper STT, a discreet floating overlay, and answers grounded in your résumé. English &amp; French.">
+  <meta property="og:image" content="assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Loki — Interview Copilot for Windows">
+  <meta name="twitter:description" content="Every question, answered in your own voice. Local-first, English &amp; French, free on GitHub.">
+  <meta name="twitter:image" content="assets/img/og.png">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/sora-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.className = 'js';</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Loki",
+    "alternateName": "Loki Interview Copilot",
+    "operatingSystem": "Windows 10, Windows 11",
+    "applicationCategory": "BusinessApplication",
+    "softwareVersion": "0.1.0",
+    "description": "Local-first Windows interview copilot with English and French Whisper speech-to-text, a floating overlay, and résumé-grounded answers.",
+    "downloadUrl": "https://github.com/MOREQASSE/Loki/releases/latest/download/Loki-Setup.exe",
+    "sameAs": "https://github.com/MOREQASSE/Loki/",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Shared 24px stroke icon sprite -->
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.03c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.34.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-chev-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3ZM5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol>
+    <symbol id="i-audio" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h10v11H9V9ZM5 15H4V4h11v1"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M8 5.5v13l10-6.5-10-6.5Z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM15 5v14"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2Z"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M4 13h16"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m9 8-4 4 4 4m6-8 4 4-4 4M13 5l-2 14"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.8M18 14.5a6 6 0 0 1 3.5 5.5"/></symbol>
+    <symbol id="i-languages" viewBox="0 0 24 24"><path d="M4 6h9M8.5 4v2M6 6c.6 2.6 2.6 4.9 5 6M11 6c-.7 2.8-3 5.5-6.5 7M13 20l4-9 4 9M14.5 17h5"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.5 17a8.5 8.5 0 1 1 15 0M12 14l4-5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 12h.01"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 10.5 3.75 3.75 0 0 1 17.5 18H7Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.6 7 9.5 4.1-1.9 7-5.2 7-9.5V6l-7-3ZM9 12l2.2 2.2L15.5 10"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><path d="M15 7a4 4 0 1 0-3.4 4.4L4 19v2h2.5v-2H9v-2h2l2.1-2.1A4 4 0 0 0 15 7ZM16.5 5.5h.01"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M7 14h10"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 7v5l3.5 2"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12.5l9 5 9-5M3 16.5l9 5 9-5"/></symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24"><path d="m5 19 9-9M14 4l.9 2.1L17 7l-2.1.9L14 10l-.9-2.1L11 7l2.1-.9L14 4ZM19 12l.6 1.4L21 14l-1.4.6L19 16l-.6-1.4L17 14l1.4-.6L19 12Z"/></symbol>
+  </svg>
+
+  <!-- ══════════════ Header ══════════════ -->
+  <header class="site-header" id="top">
+    <div class="container nav-shell">
+      <a class="brand" href="#top" aria-label="Loki — back to top">
+        <span class="brand-mark"><img src="assets/img/loki-icon-256.png" width="40" height="40" alt=""></span>
+        <span class="brand-copy">
+          <span class="brand-name">Loki</span>
+          <span class="brand-sub">Interview Copilot</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="#demo">Live demo</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#features">Features</a>
+        <a href="#models">Models</a>
+        <a href="#faq">FAQ</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a class="nav-link-gh" href="https://github.com/MOREQASSE/Loki/" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg> GitHub
+        </a>
+        <a class="btn btn-primary btn-sm nav-menu-dl" href="https://github.com/MOREQASSE/Loki/releases/latest/download/Loki-Setup.exe">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Download
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="nav-gh" href="https://github.com/MOREQASSE/Loki/" target="_blank" rel="noopener" aria-label="Loki on GitHub (opens in a new tab)">
+          <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+        </a>
+        <a class="btn btn-primary btn-sm nav-dl" href="https://github.com/MOREQASSE/Loki/releases/latest/download/Loki-Setup.exe">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Download
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"></use></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ══════════════ Hero ══════════════ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-atmo" aria-hidden="true">
+        <svg class="hero-braid" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice" fill="none">
+          <defs>
+            <linearGradient id="braid-em" x1="300" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#10b981" stop-opacity="0"/>
+              <stop offset=".3" stop-color="#10b981" stop-opacity=".9"/>
+              <stop offset=".8" stop-color="#10b981" stop-opacity=".7"/>
+              <stop offset="1" stop-color="#10b981" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="braid-gd" x1="300" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#d4af37" stop-opacity="0"/>
+              <stop offset=".3" stop-color="#d4af37" stop-opacity=".85"/>
+              <stop offset=".8" stop-color="#d4af37" stop-opacity=".6"/>
+              <stop offset="1" stop-color="#d4af37" stop-opacity="0"/>
+            </linearGradient>
+            <filter id="braid-blur" x="-10%" y="-80%" width="120%" height="260%"><feGaussianBlur stdDeviation="9"/></filter>
+          </defs>
+          <g stroke-linecap="round">
+            <path d="M300 130 C470 190 640 64 820 108 C990 150 1100 36 1270 96 C1350 124 1410 84 1470 58" stroke="url(#braid-em)" stroke-width="14" filter="url(#braid-blur)" opacity=".55"/>
+            <path d="M300 100 C470 58 650 166 830 114 C1000 64 1110 152 1280 92 C1360 62 1420 118 1470 136" stroke="url(#braid-gd)" stroke-width="9" filter="url(#braid-blur)" opacity=".45"/>
+            <path d="M300 130 C470 190 640 64 820 108 C990 150 1100 36 1270 96 C1350 124 1410 84 1470 58" stroke="url(#braid-em)" stroke-width="2"/>
+            <path d="M300 100 C470 58 650 166 830 114 C1000 64 1110 152 1280 92 C1360 62 1420 118 1470 136" stroke="url(#braid-gd)" stroke-width="1.4"/>
+            <path d="M460 140 C610 96 730 146 880 96 C1030 48 1150 138 1310 110" stroke="url(#braid-em)" stroke-width="1" opacity=".8"/>
+            <path d="M520 112 C670 158 790 70 940 120 C1080 164 1200 56 1350 104" stroke="url(#braid-gd)" stroke-width=".9" opacity=".75"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✦</span> Interview copilot <span class="dot-sep" aria-hidden="true">·</span> Windows 10 / 11</p>
+          <h1 id="hero-title">Every question,<br><span class="grad-text">answered in your own&nbsp;voice.</span></h1>
+          <p class="lede">Loki listens to your interview on your PC, spots the question, and streams a grounded answer from your résumé, experience, and the role you’re going for — in a floating overlay that stays out of your way. English and French.</p>
+
+          <div class="hero-ctas">
+            <a class="btn btn-primary btn-lg" href="https://github.com/MOREQASSE/Loki/releases/latest/download/Loki-Setup.exe">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+              <span class="btn-stack">
+                <span class="btn-title">Download for Windows</span>
+                <span class="btn-meta">Loki-Setup.exe · free &amp; open source</span>
+              </span>
+            </a>
+            <a class="btn btn-secondary btn-lg" href="https://github.com/MOREQASSE/Loki/" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+              <span>View on GitHub</span>
+            </a>
+          </div>
+
+          <ul class="hero-facts" aria-label="At a glance">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> On-device Whisper STT</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> English + French</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> No account</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Bring your own key</li>
+          </ul>
+        </div>
+
+        <!-- Signature element: code-driven, animated replica of the real overlay -->
+        <div class="hero-stage-wrap" id="demo">
+          <div class="demo-topline">
+            <span class="demo-live"><i aria-hidden="true"></i> Live product demo</span>
+            <span class="demo-sub">The real overlay, rebuilt in code — watch it work</span>
+          </div>
+
+          <div class="demo-stage">
+            <!-- Mock interview call behind the overlay -->
+            <div class="call" aria-hidden="true">
+              <div class="call-top">
+                <span class="call-rec"><i></i> REC</span>
+                <span class="call-title">Northstar Labs · Final interview</span>
+                <span class="call-time">00:14:32</span>
+              </div>
+              <div class="call-tiles">
+                <div class="call-tile tile-a">
+                  <span class="call-avatar">EM</span>
+                  <span class="call-name">Elena Marsh</span>
+                  <span class="call-role">Hiring Manager</span>
+                  <span class="call-talk" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                </div>
+                <div class="call-tile tile-b">
+                  <span class="call-avatar">You</span>
+                  <span class="call-name">Jordan Ellis</span>
+                  <span class="call-role">Candidate</span>
+                </div>
+              </div>
+              <div class="call-dock">
+                <span class="call-btn"><svg class="icon" aria-hidden="true"><use href="#i-mic"></use></svg></span>
+                <span class="call-btn"><svg class="icon" aria-hidden="true"><use href="#i-audio"></use></svg></span>
+                <span class="call-btn call-btn-leave"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></span>
+              </div>
+            </div>
+
+            <!-- 640 × 420 design-space overlay, scaled to the stage -->
+            <div class="demo-overlay-slot">
+              <div class="demo-overlay-clip" aria-hidden="true">
+                <div class="ov-replica" id="ov-replica" data-chapter="2" data-lang="en" data-mode="idle">
+                  <div class="ov-card is-live">
+                    <!-- Head -->
+                    <div class="ov-head">
+                      <span class="ov-mark"><img src="assets/img/loki-icon-256.png" width="18" height="18" alt=""></span>
+                      <span class="ov-title" id="ov-status">LOKI • LISTENING</span>
+                      <div class="ov-src">
+                        <span class="ov-src-btn"><svg class="icon"><use href="#i-mic"></use></svg></span>
+                        <span class="ov-src-btn"><svg class="icon"><use href="#i-audio"></use></svg></span>
+                        <span class="ov-src-btn active"><span class="ov-both"><svg class="icon"><use href="#i-mic"></use></svg><svg class="icon"><use href="#i-audio"></use></svg></span></span>
+                      </div>
+                      <span class="ov-hbtn"><svg class="icon"><use href="#i-copy"></use></svg></span>
+                      <span class="ov-hbtn"><svg class="icon"><use href="#i-minus"></use></svg></span>
+                      <span class="ov-hbtn"><svg class="icon"><use href="#i-close"></use></svg></span>
+                    </div>
+
+                    <!-- Modes -->
+                    <div class="ov-modes">
+                      <span class="ov-pill"><svg class="icon"><use href="#i-sparkles"></use></svg> General</span>
+                      <span class="ov-pill active"><svg class="icon"><use href="#i-briefcase"></use></svg> Interview</span>
+                      <span class="ov-pill"><svg class="icon"><use href="#i-code"></use></svg> Coding</span>
+                      <span class="ov-pill"><svg class="icon"><use href="#i-users"></use></svg> Meeting</span>
+                      <span class="ov-pill ov-side"><svg class="icon"><use href="#i-panel"></use></svg></span>
+                    </div>
+
+                    <!-- STT row -->
+                    <div class="ov-sttrow">
+                      <span class="ov-stt-label"><svg class="icon"><use href="#i-mic"></use></svg> STT</span>
+                      <span class="ov-lang" id="ov-lang"><svg class="icon"><use href="#i-languages"></use></svg> <b id="ov-lang-code">EN</b></span>
+                      <span class="ov-picker-wrap">
+                        <span class="ov-picker" id="ov-picker">
+                          <span class="ov-picker-cur"><b id="ov-model-name">Tiny</b> <span class="ov-tag"><svg class="icon" id="ov-model-ico"><use href="#i-zap"></use></svg><span id="ov-model-tag">Fastest</span></span></span>
+                          <svg class="icon ov-chev"><use href="#i-chev-down"></use></svg>
+                        </span>
+                        <span class="ov-menu" id="ov-menu">
+                          <span class="ov-menu-sec" id="ov-menu-sec">Local Whisper · English</span>
+                          <span class="ov-menu-item is-active" data-model="tiny">
+                            <span class="mi-main"><b>Tiny</b> <span class="ov-tag"><svg class="icon"><use href="#i-zap"></use></svg> Fastest</span></span>
+                            <span class="mi-meta"><svg class="icon mi-check"><use href="#i-check"></use></svg><span class="mi-size">31 MB</span></span>
+                          </span>
+                          <span class="ov-menu-item" data-model="base">
+                            <span class="mi-main"><b>Base</b> <span class="ov-tag"><svg class="icon"><use href="#i-gauge"></use></svg> Balanced</span></span>
+                            <span class="mi-meta"><svg class="icon mi-check"><use href="#i-check"></use></svg><span class="mi-size">57 MB</span></span>
+                          </span>
+                          <span class="ov-menu-item" data-model="small">
+                            <span class="mi-main"><b>Small</b> <span class="ov-tag"><svg class="icon"><use href="#i-target"></use></svg> Most accurate</span></span>
+                            <span class="mi-meta"><svg class="icon mi-check"><use href="#i-check"></use></svg><span class="mi-size">181 MB</span></span>
+                          </span>
+                          <span class="ov-menu-sep"></span>
+                          <span class="ov-menu-sec">Groq API · shared</span>
+                          <span class="ov-menu-item is-muted">
+                            <span class="mi-main"><b>Groq Whisper</b> <span class="ov-tag"><svg class="icon"><use href="#i-cloud"></use></svg> Api</span></span>
+                            <span class="mi-meta"><span class="mi-note">Key needed</span></span>
+                          </span>
+                        </span>
+                      </span>
+                      <span class="ov-state-ok" id="ov-warm"><svg class="icon"><use href="#i-check"></use></svg> <span id="ov-warm-txt">Warm</span></span>
+                    </div>
+
+                    <!-- Body -->
+                    <div class="ov-body">
+                      <div class="ov-pending" id="ov-pending">
+                        <div class="ov-q" id="ov-pending-q">“Tell me about yourself</div>
+                        <div class="ov-empty"> <span id="ov-pending-hint">Listening for the rest of the question…</span></div>
+                      </div>
+                      <div class="ov-answer" id="ov-answer">
+                        <div class="ov-q" id="ov-q">“Tell me about yourself and why you’re interested in this role.”</div>
+                        <div class="ov-suggested" id="ov-suggested">
+                          <span class="ov-sug-label">Suggested answer</span>
+                          <span class="ov-source" id="ov-source">Groq · openai/gpt-oss-120b</span>
+                        </div>
+                        <div class="ov-drafting" id="ov-drafting"><span class="ov-dots"><i></i><i></i><i></i></span> Drafting your answer…</div>
+                        <p class="ov-a" id="ov-a">I’m Jordan Ellis, a Senior Product Engineer with seven years of experience building reliable web platforms and turning ambiguous product ideas into shipped features. Recently I’ve been focused on Ledger, a real-time collaboration platform that cut customer onboarding time by 40%. That’s why I’m excited about this Senior Product Engineer opportunity at Northstar Labs.</p>
+                        <div class="ov-follows" id="ov-follows">
+                          <span class="ov-follow-label">Follow-ups</span>
+                          <span class="ov-chip">↗ Go deeper</span>
+                          <span class="ov-chip">↗ Shorter</span>
+                          <span class="ov-chip">↗ Give an example</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Transport -->
+                    <div class="ov-transport">
+                      <div class="ov-wave" id="ov-wave"><span class="ov-wave-braid"><svg viewBox="0 0 640 40" preserveAspectRatio="none" fill="none"><path d="M0 20 C24 20 34 14 58 14 C82 14 92 26 116 26 C140 26 150 13 174 13 C198 13 208 27 232 27 C256 27 266 11 290 11 C314 11 324 29 348 29 C372 29 382 12 406 12 C430 12 440 27 464 27 C488 27 498 14 522 14 C546 14 556 25 580 25 C604 25 616 20 640 20" stroke="#d4af37" stroke-width="1.2" opacity=".6" vector-effect="non-scaling-stroke"/><path d="M0 20 C24 20 34 26 58 26 C82 26 92 14 116 14 C140 14 150 27 174 27 C198 27 208 13 232 13 C256 13 266 29 290 29 C314 29 324 11 348 11 C372 11 382 28 406 28 C430 28 440 13 464 13 C488 13 498 26 522 26 C546 26 556 15 580 15 C604 15 616 20 640 20" stroke="#10b981" stroke-width="1.25" opacity=".68" vector-effect="non-scaling-stroke"/></svg></span></div>
+                      <span class="ov-tbtn"><svg class="icon"><use href="#i-pause"></use></svg> Pause</span>
+                      <span class="ov-tbtn ov-tbtn-danger"><svg class="icon"><use href="#i-stop"></use></svg> <span id="ov-listen-txt">Stop</span></span>
+                      <span class="ov-size"><i>S</i><i>M</i><i class="active">L</i><i>XL</i><i>Full</i></span>
+                    </div>
+
+                    <!-- Foot -->
+                    <div class="ov-foot">
+                      <span class="ov-foot-stt" id="ov-foot-stt"><i class="ov-dot"></i><span id="ov-foot-left">EN · STT ready</span></span>
+                      <span class="ov-foot-state" id="ov-foot-right">Mic + system</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chapter rail -->
+          <div class="demo-controls">
+            <div class="demo-rail" role="group" aria-label="Demo chapters">
+              <button class="demo-chapter" type="button" data-chapter="0" aria-label="Chapter 1, Listen: local Whisper hears the interviewer’s question">
+                <span class="ch-top"><span class="ch-num">01</span><span class="ch-name">Listen</span></span>
+                <span class="ch-bar" aria-hidden="true"><i></i></span>
+              </button>
+              <button class="demo-chapter" type="button" data-chapter="1" aria-label="Chapter 2, Detect: the question is isolated and sent to your model">
+                <span class="ch-top"><span class="ch-num">02</span><span class="ch-name">Detect</span></span>
+                <span class="ch-bar" aria-hidden="true"><i></i></span>
+              </button>
+              <button class="demo-chapter" type="button" data-chapter="2" aria-label="Chapter 3, Draft: the grounded answer streams into the overlay">
+                <span class="ch-top"><span class="ch-num">03</span><span class="ch-name">Draft</span></span>
+                <span class="ch-bar" aria-hidden="true"><i></i></span>
+              </button>
+              <button class="demo-chapter" type="button" data-chapter="3" aria-label="Chapter 4, Switch: Alt+L flips the overlay from English to French">
+                <span class="ch-top"><span class="ch-num">04</span><span class="ch-name">Switch</span></span>
+                <span class="ch-bar" aria-hidden="true"><i></i></span>
+              </button>
+              <button class="demo-chapter" type="button" data-chapter="4" aria-label="Chapter 5, Tune: pick another local Whisper model mid-call">
+                <span class="ch-top"><span class="ch-num">05</span><span class="ch-name">Tune</span></span>
+                <span class="ch-bar" aria-hidden="true"><i></i></span>
+              </button>
+            </div>
+            <div class="demo-caption-row">
+              <p class="demo-caption" id="demo-caption">Local Whisper turns the interviewer’s voice into text on your CPU. Speech detected — Loki waits for the question to land.</p>
+              <button class="demo-toggle" id="demo-toggle" type="button" aria-label="Pause demo">
+                <svg class="icon icon-pause" aria-hidden="true"><use href="#i-pause"></use></svg>
+                <svg class="icon icon-play" aria-hidden="true"><use href="#i-play"></use></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ Real screenshots ══════════════ -->
+    <section class="section" id="screenshots" aria-labelledby="shots-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✦</span> Real captures</p>
+          <h2 id="shots-title">The actual app. <span class="head-dim">No mockups.</span></h2>
+          <p class="section-lede">Every frame below is a real capture of Loki 0.1.0 running on Windows — the floating overlay over a mock interview call, plus the dashboard and speech settings behind it.</p>
+        </header>
+
+        <div class="gallery reveal" data-gallery>
+          <div class="shot-viewers">
+            <!-- Panel 0 -->
+            <figure class="shot-panel is-active" role="tabpanel" id="shot-panel-0" aria-labelledby="shot-tab-0" data-full="assets/screenshots/overlay-answered.png">
+              <button class="shot-open" type="button" data-lightbox aria-label="Expand screenshot: overlay with a drafted answer">
+                <img src="assets/screenshots/overlay-answered.png" width="640" height="420" alt="Loki's floating overlay over an interview call, showing the detected question, a streamed answer grounded in the candidate's profile, follow-up chips and local speech-to-text status." loading="lazy" decoding="async">
+                <span class="shot-expand"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg> Expand</span>
+              </button>
+              <figcaption class="shot-caption">
+                <div class="shot-copy">
+                  <span class="shot-kicker">Floating overlay</span>
+                  <h3>Question in. Grounded answer out.</h3>
+                  <p>The overlay sits on top of your call, detects the question, and streams an answer built from your profile and résumé. Follow-up chips refine it in one click; the footer keeps the STT engine and opacity in view.</p>
+                </div>
+                <ul class="shot-points">
+                  <li>Drag anywhere · resize S–Full</li>
+                  <li>Ghost 62% / Veil 80% / Solid 100%</li>
+                  <li>Pause, stop, or switch audio source mid-call</li>
+                </ul>
+              </figcaption>
+            </figure>
+
+            <!-- Panel 1 -->
+            <figure class="shot-panel" role="tabpanel" id="shot-panel-1" aria-labelledby="shot-tab-1" data-full="assets/screenshots/overlay-model-menu.png" hidden>
+              <button class="shot-open" type="button" data-lightbox aria-label="Expand screenshot: overlay with the STT model menu open">
+                <img src="assets/screenshots/overlay-model-menu.png" width="640" height="420" alt="Loki's overlay with the STT picker open, listing local Whisper models Tiny, Base and Small for English, plus the shared Groq Whisper API option." loading="lazy" decoding="async">
+                <span class="shot-expand"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg> Expand</span>
+              </button>
+              <figcaption class="shot-caption">
+                <div class="shot-copy">
+                  <span class="shot-kicker">Overlay · STT picker</span>
+                  <h3>Switch speech models without leaving the call.</h3>
+                  <p>Open the STT picker to jump between preloaded local Whisper models or Groq’s hosted Whisper. The active model carries a checkmark, missing ones say so, and the shared API option explains when a Groq key is needed.</p>
+                </div>
+                <ul class="shot-points">
+                  <li>Local Whisper · Tiny / Base / Small</li>
+                  <li>Active model marked, sizes shown inline</li>
+                  <li>Groq Whisper Api — one key for both languages</li>
+                </ul>
+              </figcaption>
+            </figure>
+
+            <!-- Panel 2 -->
+            <figure class="shot-panel" role="tabpanel" id="shot-panel-2" aria-labelledby="shot-tab-2" data-full="assets/screenshots/dashboard.png" hidden>
+              <button class="shot-open" type="button" data-lightbox aria-label="Expand screenshot: Loki dashboard">
+                <img src="assets/screenshots/dashboard.png" width="1182" height="728" alt="Loki dashboard showing profile completeness, the active local Whisper transcription engine, overlay opacity controls and quick-try interview questions." loading="lazy" decoding="async">
+                <span class="shot-expand"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg> Expand</span>
+              </button>
+              <figcaption class="shot-caption">
+                <div class="shot-copy">
+                  <span class="shot-kicker">Dashboard</span>
+                  <h3>Interview readiness at a glance.</h3>
+                  <p>Profile completeness, the active transcription engine, and overlay opacity share one screen — with quick-try interview questions that draft an answer without a microphone.</p>
+                </div>
+                <ul class="shot-points">
+                  <li>Profile completeness meter</li>
+                  <li>Active STT engine and language</li>
+                  <li>Quick-try questions, no mic needed</li>
+                </ul>
+              </figcaption>
+            </figure>
+
+            <!-- Panel 3 -->
+            <figure class="shot-panel" role="tabpanel" id="shot-panel-3" aria-labelledby="shot-tab-3" data-full="assets/screenshots/stt-settings.png" hidden>
+              <button class="shot-open" type="button" data-lightbox aria-label="Expand screenshot: speech-to-text settings">
+                <img src="assets/screenshots/stt-settings.png" width="1182" height="728" alt="Loki Settings and Overlay page showing the local Whisper recommended option, the English local model picker set to Tiny, model download status and provider settings below." loading="lazy" decoding="async">
+                <span class="shot-expand"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg> Expand</span>
+              </button>
+              <figcaption class="shot-caption">
+                <div class="shot-copy">
+                  <span class="shot-kicker">Settings &amp; Overlay</span>
+                  <h3>Speech-to-text, tuned once and kept warm.</h3>
+                  <p>Each language keeps its own local Whisper model, preloaded and warm so switching never waits. Download or remove models, prewarm on demand, or move to Groq Whisper — then pick your answer provider and model below.</p>
+                </div>
+                <ul class="shot-points">
+                  <li>English &amp; French model pickers</li>
+                  <li>Bundled Whisper.cpp + Silero VAD</li>
+                  <li>Groq Whisper option beside local models</li>
+                </ul>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="shot-tabs" role="tablist" aria-label="Choose a screenshot">
+            <button class="shot-tab is-active" role="tab" id="shot-tab-0" aria-controls="shot-panel-0" aria-selected="true" type="button">
+              <span class="tab-thumb"><img src="assets/screenshots/overlay-answered.png" width="640" height="420" alt="" loading="lazy" decoding="async"></span>
+              <span class="tab-copy"><span class="tab-kicker">Overlay</span><span class="tab-name">Answer drafted</span></span>
+            </button>
+            <button class="shot-tab" role="tab" id="shot-tab-1" aria-controls="shot-panel-1" aria-selected="false" tabindex="-1" type="button">
+              <span class="tab-thumb"><img src="assets/screenshots/overlay-model-menu.png" width="640" height="420" alt="" loading="lazy" decoding="async"></span>
+              <span class="tab-copy"><span class="tab-kicker">Overlay</span><span class="tab-name">STT model menu</span></span>
+            </button>
+            <button class="shot-tab" role="tab" id="shot-tab-2" aria-controls="shot-panel-2" aria-selected="false" tabindex="-1" type="button">
+              <span class="tab-thumb"><img src="assets/screenshots/dashboard.png" width="1182" height="728" alt="" loading="lazy" decoding="async"></span>
+              <span class="tab-copy"><span class="tab-kicker">App</span><span class="tab-name">Dashboard</span></span>
+            </button>
+            <button class="shot-tab" role="tab" id="shot-tab-3" aria-controls="shot-panel-3" aria-selected="false" tabindex="-1" type="button">
+              <span class="tab-thumb"><img src="assets/screenshots/stt-settings.png" width="1182" height="728" alt="" loading="lazy" decoding="async"></span>
+              <span class="tab-copy"><span class="tab-kicker">App</span><span class="tab-name">Settings &amp; Overlay</span></span>
+            </button>
+          </div>
+          <p class="gallery-note">Captured with a custom overlay shortcut (Alt+C) on the author’s machine; Loki’s default is Alt+R. Every shortcut is remappable.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ How it works ══════════════ -->
+    <section class="section section-tight" id="how-it-works" aria-labelledby="how-title">
+      <div class="container">
+        <header class="section-head section-head-row reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✦</span> Question to answer</p>
+            <h2 id="how-title">It hears the question.<br><span class="head-dim">You get the answer.</span></h2>
+          </div>
+          <p class="section-lede">Four steps run while you keep your eyes on the interviewer. No bot joins the call, and nothing is uploaded unless you choose a cloud provider.</p>
+        </header>
+
+        <ol class="steps reveal">
+          <li class="step">
+            <span class="step-num">01</span>
+            <h3>Listen</h3>
+            <p>Point Loki at your microphone, your system audio, or both. Local Whisper turns speech into text on your CPU while Silero VAD watches for the end of each sentence.</p>
+            <span class="step-tag">On-device · EN + FR</span>
+          </li>
+          <li class="step">
+            <span class="step-num">02</span>
+            <h3>Catch the question</h3>
+            <p>When the speaker pauses, Loki isolates the question and sends it with your profile, résumé, and target role to the answer model you picked.</p>
+            <span class="step-tag">VAD-gated · focused prompt</span>
+          </li>
+          <li class="step">
+            <span class="step-num">03</span>
+            <h3>Draft in your voice</h3>
+            <p>The answer streams into the overlay as it is generated — grounded in your real experience. If providers are unreachable, the built-in local draft engine steps in.</p>
+            <span class="step-tag">Streamed · provider fallback</span>
+          </li>
+          <li class="step">
+            <span class="step-num">04</span>
+            <h3>Refine and deliver</h3>
+            <p>Tap Go deeper, Shorter, or Give an example to reshape the answer. Flip EN ⇄ FR, change modes, or pick another Whisper model without leaving the call.</p>
+            <span class="step-tag">Follow-ups · Alt+L · mid-call</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ══════════════ Features ══════════════ -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✦</span> Built for the live moment</p>
+          <h2 id="features-title">Quiet where it matters.<br><span class="head-dim">Sharp where it counts.</span></h2>
+          <p class="section-lede">Loki does one job well: keep the right answer in front of you without taking over your screen, your call, or your data.</p>
+        </header>
+
+        <div class="bento">
+          <!-- Overlay -->
+          <article class="card card-overlay reveal">
+            <div class="card-head">
+              <span class="card-ico"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg></span>
+              <span class="card-kicker">Floating overlay</span>
+            </div>
+            <h3>A copilot that knows its place.</h3>
+            <p>Always on top, draggable from anywhere, collapsible to a pill, and click-through when you need the mouse underneath. Set the opacity once and forget it.</p>
+
+            <div class="alpha-row" aria-hidden="true">
+              <div class="alpha-tile" style="--a:.62">
+                <div class="alpha-glass"><span class="alpha-brand">LOKI</span><i></i><i></i></div>
+                <span class="alpha-label"><b>Ghost</b> 62%</span>
+              </div>
+              <div class="alpha-tile" style="--a:.8">
+                <div class="alpha-glass"><span class="alpha-brand">LOKI</span><i></i><i></i></div>
+                <span class="alpha-label"><b>Veil</b> 80%</span>
+              </div>
+              <div class="alpha-tile" style="--a:1">
+                <div class="alpha-glass"><span class="alpha-brand">LOKI</span><i></i><i></i></div>
+                <span class="alpha-label"><b>Solid</b> 100%</span>
+              </div>
+            </div>
+
+            <ul class="tick-list tick-list-2">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Custom opacity 55–100%</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Sizes S · M · L · XL · Full</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Click-through mode</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Hide-from-capture toggle in Settings</li>
+            </ul>
+          </article>
+
+          <!-- Grounded -->
+          <article class="card card-grounded reveal">
+            <div class="card-head">
+              <span class="card-ico"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span>
+              <span class="card-kicker">Grounded answers</span>
+            </div>
+            <h3>Answers as you, not as a generic bot.</h3>
+            <p>Your profile, imported résumé, and target role go into every prompt, and the model is told to stick to those facts. No made-up employers, no canned “tell me about a time” filler.</p>
+            <ul class="source-list">
+              <li><span class="src-ico"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg></span><span><b>My Profile</b> — experience, skills, highlights</span></li>
+              <li><span class="src-ico"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span><span><b>Résumé import</b> — bring in your CV once</span></li>
+              <li><span class="src-ico"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg></span><span><b>Target role</b> — the job you’re interviewing for</span></li>
+            </ul>
+          </article>
+
+          <!-- Modes & tones -->
+          <article class="card reveal">
+            <div class="card-head">
+              <span class="card-ico"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span>
+              <span class="card-kicker">Modes &amp; tones</span>
+            </div>
+            <h3>Match the round you’re in.</h3>
+            <p>Four ready modes ship in the overlay — General, Interview, Coding, and Meeting — plus your own custom modes with their own prompt and icon.</p>
+            <div class="chip-row" aria-label="Answer tones">
+              <span class="soft-chip">Concise</span>
+              <span class="soft-chip">Confident</span>
+              <span class="soft-chip">Friendly</span>
+              <span class="soft-chip">Detailed</span>
+              <span class="soft-chip">Story-driven · STAR</span>
+            </div>
+          </article>
+
+          <!-- Languages -->
+          <article class="card reveal">
+            <div class="card-head">
+              <span class="card-ico"><svg class="icon" aria-hidden="true"><use href="#i-languages"></use></svg></span>
+              <span class="card-kicker">Bilingual by design</span>
+            </div>
+            <h3>English ⇄ French, mid-sentence.</h3>
+            <p>Press <kbd class="kbd-inline">Alt</kbd><kbd class="kbd-inline">L</kbd> or click the gold EN/FR chip. Capture, VAD, and pause state stay untouched, and each language keeps its own warmed model.</p>
+            <div class="lang-swap" aria-hidden="true">
+              <span class="lang-chip">EN</span>
+              <span class="lang-arrows"><svg class="icon"><use href="#i-arrow-right"></use></svg></span>
+              <span class="lang-chip is-fr">FR</span>
+              <span class="lang-caption">one shortcut, instant switch</span>
+            </div>
+            <p class="card-fine">Optional auto-detect English / French for bilingual calls.</p>
+          </article>
+
+          <!-- Providers -->
+          <article class="card reveal">
+            <div class="card-head">
+              <span class="card-ico"><svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg></span>
+              <span class="card-kicker">Providers &amp; keys</span>
+            </div>
+            <h3>Your providers. Your keys.</h3>
+            <p>Pick a primary answer provider and an optional fallback. Keys stay on your PC and are sent only to the provider you choose.</p>
+            <ul class="provider-list">
+              <li><span class="prov-dot"></span><b>Groq</b><span>default · GPT-OSS 120B</span></li>
+              <li><span class="prov-dot gold"></span><b>OpenRouter</b><span>free models</span></li>
+              <li><span class="prov-dot"></span><b>Google Gemini</b><span>Flash models</span></li>
+              <li><span class="prov-dot dim"></span><b>Local draft</b><span>no key needed</span></li>
+            </ul>
+          </article>
+
+          <!-- Shortcuts -->
+          <article class="card card-shortcuts reveal">
+            <div class="shortcuts-copy">
+              <div class="card-head">
+                <span class="card-ico"><svg class="icon" aria-hidden="true"><use href="#i-keyboard"></use></svg></span>
+                <span class="card-kicker">Global shortcuts</span>
+              </div>
+              <h3>Stay on the keyboard. Never break eye contact.</h3>
+              <p>Defaults out of the box — remap any of them in <b>Shortcuts</b>. They work globally, even while your interview app has focus.</p>
+            </div>
+            <ul class="key-grid" aria-label="Default keyboard shortcuts">
+              <li><span class="keys"><kbd>Alt</kbd><kbd>R</kbd></span><span class="key-name">Show / hide the overlay</span></li>
+              <li><span class="keys"><kbd>Alt</kbd><kbd>1</kbd></span><span class="key-name">Listen to microphone only</span></li>
+              <li><span class="keys"><kbd>Alt</kbd><kbd>2</kbd></span><span class="key-name">Listen to system audio only</span></li>
+              <li><span class="keys"><kbd>Alt</kbd><kbd>3</kbd></span><span class="key-name">Listen to mic + system audio</span></li>
+              <li><span class="keys"><kbd>Alt</kbd><kbd>P</kbd></span><span class="key-name">Pause / resume the transcriber</span></li>
+              <li><span class="keys"><kbd>Alt</kbd><kbd>S</kbd></span><span class="key-name">Start / stop listening</span></li>
+              <li><span class="keys"><kbd>Alt</kbd><kbd>L</kbd></span><span class="key-name">Switch language EN ⇄ FR</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ Local models & privacy ══════════════ -->
+    <section class="section section-tight" id="models" aria-labelledby="models-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✦</span> Speech-to-text</p>
+          <h2 id="models-title">Transcription that stays <span class="head-dim">on your machine.</span></h2>
+          <p class="section-lede">Loki bundles Whisper.cpp and Silero VAD. Pick a model for each language once — it downloads, preloads, and stays warm, so your first answer doesn’t wait. Prefer the cloud? One Groq key covers both languages.</p>
+        </header>
+
+        <div class="models-grid reveal">
+          <article class="model-card">
+            <div class="model-top">
+              <h3>Tiny</h3>
+              <span class="model-badge">EN default</span>
+            </div>
+            <div class="model-size">31 <small>MB</small></div>
+            <div class="model-tag"><svg class="icon" aria-hidden="true"><use href="#i-zap"></use></svg> Fastest</div>
+            <p>Fastest live replies (~1.4 s per sentence at 4 threads). Best for quick, clear English speech.</p>
+            <div class="model-foot"><svg class="icon" aria-hidden="true"><use href="#i-mic"></use></svg> Local Whisper · English &amp; French</div>
+          </article>
+
+          <article class="model-card">
+            <div class="model-top">
+              <h3>Base</h3>
+              <span class="model-badge">FR default</span>
+            </div>
+            <div class="model-size">57 <small>MB</small></div>
+            <div class="model-tag"><svg class="icon" aria-hidden="true"><use href="#i-gauge"></use></svg> Balanced</div>
+            <p>Recommended default for French — responsive live replies with solid accuracy.</p>
+            <div class="model-foot"><svg class="icon" aria-hidden="true"><use href="#i-mic"></use></svg> Local Whisper · English &amp; French</div>
+          </article>
+
+          <article class="model-card">
+            <div class="model-top">
+              <h3>Small</h3>
+              <span class="model-badge model-badge-quiet">Accuracy pick</span>
+            </div>
+            <div class="model-size">181 <small>MB</small></div>
+            <div class="model-tag"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg> Most accurate</div>
+            <p>Best French accuracy on our benchmark (4.3% WER), but slower on low-core CPUs.</p>
+            <div class="model-foot"><svg class="icon" aria-hidden="true"><use href="#i-mic"></use></svg> Local Whisper · English &amp; French</div>
+          </article>
+
+          <article class="model-card model-card-api">
+            <div class="model-top">
+              <h3>Groq Whisper</h3>
+              <span class="model-badge model-badge-gold">Shared API</span>
+            </div>
+            <div class="model-size model-size-api"><svg class="icon" aria-hidden="true"><use href="#i-cloud"></use></svg> Api</div>
+            <div class="model-tag"><svg class="icon" aria-hidden="true"><use href="#i-cloud"></use></svg> Hosted</div>
+            <p>Uses your saved Groq key and model for both languages when you’d rather not run Whisper on your CPU.</p>
+            <div class="model-foot"><svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg> Needs a Groq API key</div>
+          </article>
+        </div>
+
+        <div class="privacy-panel deco reveal">
+          <div class="privacy-lead">
+            <p class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✦</span> Privacy</p>
+            <h3>Local by default.<br>Quiet by design.</h3>
+            <p>Loki is a desktop app, not a service. There is no Loki account and no telemetry — the only network calls are the ones you configure.</p>
+          </div>
+          <ul class="privacy-list">
+            <li>
+              <span class="priv-ico"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span>
+              <div><b>No account, no telemetry</b><p>Outbound calls go only to your chosen answer provider, plus one-time Whisper model downloads from Hugging Face.</p></div>
+            </li>
+            <li>
+              <span class="priv-ico"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span>
+              <div><b>Offline listening</b><p>Local Whisper needs no API key, no daily limit, and no connection. Answers fall back to the local draft engine when providers can’t be reached.</p></div>
+            </li>
+            <li>
+              <span class="priv-ico"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span>
+              <div><b>Your files stay on your PC</b><p>Profile, résumé, keys, and Q&amp;A history live in <code>%APPDATA%\com.loki.copilot</code> — clear history whenever you like.</p></div>
+            </li>
+            <li>
+              <span class="priv-ico"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg></span>
+              <div><b>Out of sight when you share</b><p>Separate toggles hide the overlay and the main window from screen capture. Ghost “Veil” opacity is fully yours, down to 55%.</p></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ FAQ ══════════════ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <header class="section-head section-head-center reveal">
+          <p class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✦</span> Before you download</p>
+          <h2 id="faq-title">Questions, answered <span class="head-dim">before the interview.</span></h2>
+        </header>
+
+        <div class="faq reveal">
+          <details class="faq-item" open>
+            <summary><span>Is Loki free?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-body"><p>Yes. Loki is free and open source on GitHub — grab the installer from Releases and read the code behind it. You bring your own model provider key (Groq, OpenRouter, or Google Gemini) or run on the built-in local draft engine with no key at all.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>Does it work offline?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-body"><p>Listening, voice detection, and transcription do: local Whisper models run on your CPU with no API key, no daily limit, and no connection. Drafting answers with a hosted provider needs internet. If providers fail or have no key, Loki falls back to its local draft engine.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>What do I need to run it?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-body"><p>Windows 10 or 11, and a microphone, system audio, or both. For AI-drafted answers, an API key from Groq (a free tier works), OpenRouter, or Google Gemini — or leave keys empty and use local draft. The bundled Whisper models download once and then run offline.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>Does Loki join my call as a bot?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-body"><p>No. Loki is a desktop app that listens to whatever audio you point it at — microphone, system audio (the other party), or both. Nothing joins the meeting as a participant, and you can switch sources mid-call with <kbd class="kbd-inline">Alt</kbd><kbd class="kbd-inline">1</kbd>, <kbd class="kbd-inline">2</kbd>, or <kbd class="kbd-inline">3</kbd>.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>Will the overlay show up in my screen share?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-body"><p>Only if you leave it visible. <b>Settings &amp; Overlay</b> has separate <em>Hide overlay from capture</em> and <em>Hide main window from capture</em> toggles — both are off by default, so turn them on before you present or record. For everyday discretion, Ghost (62%) or a custom opacity down to 55% keeps the overlay readable for you and subtle for anyone walking by.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>Does it work in French?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-body"><p>Oui. Switch between English and French with <kbd class="kbd-inline">Alt</kbd><kbd class="kbd-inline">L</kbd> or the gold EN/FR chip in the overlay. Each language keeps its own Whisper model (Tiny by default for English, Base for French) and its own prewarmed engine, and an optional toggle can auto-detect English vs. French for bilingual calls.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>Where are my profile, keys, and history stored?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-body"><p>Locally, in <code>%APPDATA%\com.loki.copilot</code> on your Windows account. Your API keys are sent only to the provider you select when drafting an answer, and there is no Loki server or analytics endpoint in the app. This website sets no cookies and loads no third-party scripts or fonts.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ Final CTA ══════════════ -->
+    <section class="cta-section" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-band deco reveal">
+          <div class="cta-glow" aria-hidden="true"></div>
+          <p class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✦</span> Your next interview</p>
+          <h2 id="cta-title">Walk in with a copilot<br><span class="grad-text">that sounds like you.</span></h2>
+          <p class="cta-lede">Free, open source, and built for Windows 10 and 11. Install it, add a provider key if you want cloud-drafted answers, and press <kbd class="kbd-inline kbd-gold">Alt</kbd><kbd class="kbd-inline kbd-gold">R</kbd> when the call begins.</p>
+          <div class="hero-ctas cta-ctas">
+            <a class="btn btn-primary btn-lg" href="https://github.com/MOREQASSE/Loki/releases/latest/download/Loki-Setup.exe">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+              <span class="btn-stack">
+                <span class="btn-title">Download for Windows</span>
+                <span class="btn-meta">Loki-Setup.exe · free &amp; open source</span>
+              </span>
+            </a>
+            <a class="btn btn-secondary btn-lg" href="https://github.com/MOREQASSE/Loki/" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+              <span>Explore the source</span>
+            </a>
+          </div>
+          <p class="cta-note">The download button fetches <code>Loki-Setup.exe</code> from the latest GitHub release.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════════ Footer ══════════════ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Loki — back to top">
+          <span class="brand-mark"><img src="assets/img/loki-icon-256.png" width="40" height="40" alt=""></span>
+          <span class="brand-copy">
+            <span class="brand-name">Loki</span>
+            <span class="brand-sub">Interview Copilot</span>
+          </span>
+        </a>
+        <p>Every question, answered in your own voice. A local-first interview copilot for Windows, in English and French.</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Product">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#demo">Live demo</a></li>
+          <li><a href="#screenshots">Real screenshots</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#models">Speech models</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Project">
+        <h4>Project</h4>
+        <ul>
+          <li><a href="https://github.com/MOREQASSE/Loki/" target="_blank" rel="noopener">GitHub repository</a></li>
+          <li><a href="https://github.com/MOREQASSE/Loki/releases" target="_blank" rel="noopener">Releases</a></li>
+          <li><a href="https://github.com/MOREQASSE/Loki/releases/latest/download/Loki-Setup.exe">Download installer</a></li>
+          <li><a href="https://github.com/MOREQASSE/Loki/issues" target="_blank" rel="noopener">Issues &amp; feedback</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col footer-meta">
+        <h4>At a glance</h4>
+        <ul>
+          <li><span>Version</span><b>0.1.0</b></li>
+          <li><span>Platform</span><b>Windows 10 / 11</b></li>
+          <li><span>Languages</span><b>English · French</b></li>
+          <li><span>Stack</span><b>Tauri 2 · Whisper.cpp</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> Loki · Interview Copilot. Free &amp; open source on GitHub.</p>
+      <p>Installer hosted on GitHub Releases · This page loads no trackers, cookies, or third-party assets.</p>
+    </div>
+  </footer>
+
+  <!-- Screenshot lightbox -->
+  <dialog class="lightbox" id="lightbox" aria-label="Screenshot viewer">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" type="button" aria-label="Close screenshot viewer">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+      <img id="lightbox-img" src="assets/screenshots/overlay-answered.png" alt="">
+      <p class="lightbox-cap" id="lightbox-cap"></p>
+    </div>
+  </dialog>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
